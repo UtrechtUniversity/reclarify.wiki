@@ -9,7 +9,7 @@ reclarify aims to automate the data handling process and cut down operator bias
 
 ## who?
 reclarify was started in February 2022 with support from:
-* Joey O'Dell, Utrecht University, UK
+* Joey O'Dell, Utrecht University, NL
 * Florian Pohl, University of Plymouth, UK
 * Lars Hildebrandt, Helmholtz-Zentrum Hereon, DE
 * Tim Leefmann, Helmholtz Coastal Data Centre, DE
