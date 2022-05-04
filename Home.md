@@ -1,13 +1,11 @@
-# reclarify 
-
-## what?
+## what is reclarify?
 reclarify is a software package written in R for automating the sorting and grouping of LDIR particle data from the [Clarity](https://www.agilent.com/en/product/molecular-spectroscopy/ldir-chemical-imaging-spectroscopy/ldir-software/agilent-clarity-software) analysis suite
 
-## why?
+## why does it exist?
 grouping, sorting, and processing data produced by imaging software takes time, and lacks transferability
 reclarify aims to automate the data handling process and cut down operator bias
 
-## who?
+## who made it?
 reclarify was started in February 2022 with support from:
 * Joey O'Dell, Utrecht University, NL
 * Florian Pohl, University of Plymouth, UK
