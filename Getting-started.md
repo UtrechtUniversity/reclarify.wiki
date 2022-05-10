@@ -17,7 +17,7 @@ To analyse data with this package, you will need:
 
 4. You can now classify your spectral data using **classify_spectral_data(LDIRData, SpecLib, HitRate, SizeClass)**
 
-`df.ClsasifiedParticles <- classify_spectral_data(df.LDIRData,df.SpecLib,0.9,c(0,4,8,16,31,62,125,250,500,1000)`
+`df.ClassifiedParticles <- classify_spectral_data(df.LDIRData,df.SpecLib,0.9,c(0,4,8,16,31,62,125,250,500,1000)`
 
 5. From around line 12 onwards you will find the variables, following the comments enter your sample ID, weight, and percent analysed.
 
