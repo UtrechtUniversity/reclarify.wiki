@@ -25,7 +25,7 @@ This allows reference to a 'master' dataset from a remote or local file when run
 
 ### classify_spectral_data
 
-** Arguments**
+**Arguments**
 
 `LDIRData = (mandatory)`
 
