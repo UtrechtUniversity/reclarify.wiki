@@ -8,6 +8,45 @@ The goal of this project is to:
 4. Critically document the inbound and outbound data flows and identify areas for future improvement 
 5. Extend usability and applicability of the software by embracing the [core values of open science and open data](https://opendatahandbook.org/guide/en/what-is-open-data/).
 
+## Existing workflow
+
+A local spreadsheet was produced by the Helmholtz-Zentrum Hereon (Geesthacht, DE) which took output from the spectroscopy software and formatted this into grouping tables. It comprised of five tabs:
+
+| Sheet | Function 
+|-------|---------------------------------------------------------------------------------------------------------------------------------------------|
+| Info  | Paste of the Info page from the spectral analysis                                                                                           |
+| Polymerclasses | Manual grouping of polymer library names into groupings                                                                            |
+| LDIR_Raw_data | Paste of the Particles page from the spectral analysis, however the Match and Notes fields were not present and had to be manually removed each time |
+| Particles | Structured IF statements that took data from the LDIR page and grouped them based upon their identification, and discarded any particles with a hit rate below 0.8 |
+| Evaluation | PivotTable which clustered data from the previous pages to show size groupings and summed particles, plus basic summary statistics     |
+
+**Example screenshots of existing workflow:**
+
+![Image of polymer classes spreadsheet](https://github.com/joey4247/oddtasks/blob/main/polymerclasses.png) ![Image of pivottable output](https://github.com/joey4247/oddtasks/blob/main/excelpivot.png)
+
+The Polymerclasses sheet is where the library is maintained and updated, however as there was no way to import data from the LDIR this had to be updated manually each time new spectra were used.
+Additionally, there was no checking process to identify if any particles were not matched, this was then manually added into the Evaluation sheet.
+
+The Evaluation sheet produced grouped and classified output for the polymer data that had been input. This required manual checking that the number of particles given to the sheet were output, this resulted in a manual field being added but was not automated.
+
+It was not possible to add further Polymer classes to the output without substantially reworking the spreadsheet which caused multiple issues, partly related to the fact that it had been written using German excel commands in an older version of the software.
+
+A number of instances of observed use resulted in failure of the PivotTable due to the incorrect copying over of data erasing formulae.
+The spreadsheet also required a ‘master’ copy to be saved for future issues, but this resulted in the library becoming outdated between copies of the spreadsheet as there was no original source copy.
+
+Analysis of the existing workflow identified the following shortcomings:
+
+| Issue | Proposed resolution |
+|-------|---------|
+| The encoding of the export for the spectral libraries and analyses was incorrect which resulted in the mistranslation of special symbols (i.e. μ) to an erroneous character, Â. | Code - Include steps to detect and remove the erroneous characters in the matching routine |
+| The export of the spectral library contains the type of spectra, i.e. “(Absorbance)” which was not reflected in the exports of the particle analyses. | Code - Include code steps to remove the spectra type before matching |
+| There was no grouping or ‘family’ function in the software, and so multiple spectra for similar particles had to be named manually. This meant that there was no built-in logic in the system to identify which spectra are part of what polymer class. As there was no standard naming process in place at the centre, this meant that spectra must be manually classified for analysis. | Code - Build library pre-processing routine so that users can manually classify data to their wishes. |
+| The analysis software did not allow for direct consultation of external spectral libraries, such as Open Specy (Cowger et al., 2021). Agilent Technologies had chosen to only support one-way (outbound) integration with the Bio-Rad software, and instead relied on the use of the CSV export function for further analysis. | None - Not possible to integrate directly with spectral library, recommendation written to manufacturer |
+| The spectral library did not permit archiving or deactivation of spectra, and instead these were deleted from the library by the staff. This caused issues whereby spectral analyses carried out some time ago, or some-time in the future, may fail to match the currently loaded spectral library. | Code – Ensure that non-matched particles are identified in reports. Recommendation written to manufacturer. |
+| Some spectra were entered in both libraries. | Code – Ensure spectra are only in the list once |
+| The spreadsheet produced by the centre was difficult to adjust and spectral groupings had to be manually populated for each coding run | Code – Separate matching and library routines so that the library is generated once and used for a number of analyses |
+| As the analysis software was continuously modified, a number of changes had been made to the software by the manufacturer which required staff to manually reprocess each exported file to fit the local spreadsheet, adding extra time. | Code – Refer to columns by name and not by column position to ensure that changes in the export layout do not effect analysis. |
+
 ## Decisions
 
 The statistical programming language R (The R Foundation) was chosen as it is available free of charge, runs on multiple operating systems, is released with an open-source software licence, and is well developed and maintained. 
@@ -24,6 +63,10 @@ The spectral libraries are held within the [Agilent Clarity®](https://www.agile
 
 The export of the library provides a separate column for each row, with the spectral name as the column heading. An example of the data export for the spectral library is provided below.  Each library must be exported as its own CSV file, and it is common that one analysis will refer to multiple libraries, especially as the LDIR 8700 Chemical Imaging System (Agilent Technologies, Inc.) can perform both LDIR and ATR spectroscopic analysis. 
 
+**Example of spectral library export**
+
+![Example of spectral library export as spreadsheet csv](https://github.com/joey4247/oddtasks/blob/main/speclib.png)
+
 The wavenumber field on the left for LDIR libraries runs from 976 to 1800 cm-1 (413 rows) which is indicative of the spectral range of the apparatus. The values given below each spectra are always < 1.0 and given to 16 decimal places. For this project, two libraries were in use:
 
 * Hereon Microplastic Library (521 spectra)
@@ -38,15 +81,38 @@ An example output is shown below and the fields have been mapped on the followin
 
 * The Particles sheet contained one row per analysed particle, with row headers in a more machine-readable format.
 
+## Code routines
+The process is therefore split into the following routines:
+* **process_spec_lib** - converts raw spectral library data into a keyable list
+* **import_spec_lib** - allows the user to maintain libraries on a (shared) drive and consolidate them on the fly
+* **classify_spectral_data** - analyses particles and groups them by polymer class and size
+
+It was deemed outside the scope of the project to develop any graphing or exporting functionalites, as these are well covered by other public packages, however an example script is provided (example.R) to show how the code can be applied with real-world data.
+
+## Expectations
+
+The user was assumed to have access to the following files:
+* XLSX of particle analysis data
+* CSV of particle libraries
+
+The user was expected to require the following variables in their analysis as a minimm:
+* Particle size grouping classes
+* Sample ID
+* Input and output file locations
+* Hit rate threshold for spectral matches
+
+The expected output from the code was:
+* A grouped and binned classification of polymer based upon size and polymer class
+* Data exports of the processed data (see **example.R**)
+
 ## Evaluation
 
 Due to the closed-nature of spectral libraries, it was only possible to test with the data available at the Helmholtz-Zentrum Hereon. Data was tested on a fresh install of RStudio and R v4.1.3 on a separate computer, using raw data files from the LDIR 8700.
 
 Issue and bug tracking has been used within [GitHub](https://github.com/UtrechtUniversity/reclarify/issues) to control development and will continue to be used for issue tracking after release to the wider community. For the sake of brevity the reader is requested to review the issue history and statistics in GitHub to see development history.
 
-## Manufacturer's Recommendations
+## Recommendations to manufacturer
 
-Recommendations 
 I would recommend the following amendments be made to the Agilent Clarity® software to support the further use of data produced by the system:
 
 * Implementation of a family or grouping system (e.g. single field with a family code) in the system to alleviate the manual workload of maintaining separate spectral mappings.
