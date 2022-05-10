@@ -1,3 +1,9 @@
+## Introduction
+Microplastic research is a rapidly developing element at the intersection of geoscience and analytical chemistry. Analysis of microplastic, polymer, and material data is most recently being undertaken using the Agilent 8700 LDIR Chemical Imaging System ([Hildebrandt et. al. 2021](https://www.agilent.com/cs/library/applications/application-marine-microplastics-8700-ldir-5994-2421en-agilent.pdf); [Hildebrandt, et. al. (2020)](https://doi.org/10.2139/ssrn.3961974)). The spectral analysis of slides created many rows of data which was manually evaluated to sort into material class groups, size classes, and proportions of data. 
+
+This work has been historically done at the Helmholtz-Zentrum Hereon (Geesthacht, DE) through one-off/local excel spreadsheets and supplemented with manual data handling tasks. This introduced operator bias impacting the ability to compare datasets both within the technique (LDIR) but also across techniques (ex. Raman, FTIR).
+
+
 ## Project Goals
 
 The goal of this project is to:
@@ -7,6 +13,8 @@ The goal of this project is to:
 3. Increase replicability and applicability of the LDIR data analysis workflow through automation and documentation 
 4. Critically document the inbound and outbound data flows and identify areas for future improvement 
 5. Extend usability and applicability of the software by embracing the [core values of open science and open data](https://opendatahandbook.org/guide/en/what-is-open-data/).
+
+At the request of the Helmholtz-Zentrum Hereon, a further workpackage was added to allow the automated running and processing of data on a regular basis through the use of batch scripts on a server. (see [automate.R](https://github.com/UtrechtUniversity/reclarify/blob/main/automate.R))
 
 ## Existing workflow
 
@@ -91,7 +99,7 @@ The process is therefore split into the following routines:
 * **import_spec_lib** - allows the user to maintain libraries on a (shared) drive and consolidate them on the fly
 * **classify_spectral_data** - analyses particles and groups them by polymer class and size
 
-It was deemed outside the scope of the project to develop any graphing or exporting functionalites, as these are well covered by other public packages, however an example script is provided (example.R) to show how the code can be applied with real-world data.
+It was deemed outside the scope of the project to develop any graphing or exporting functionalites, as these are well covered by other public packages, however an example script is provided ([see example.R](https://github.com/UtrechtUniversity/reclarify/blob/main/example.R)) to show how the code can be applied with real-world data.
 
 ## Expectations
 
