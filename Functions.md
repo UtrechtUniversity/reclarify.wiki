@@ -27,20 +27,18 @@ This allows reference to a 'master' dataset from a remote or local file when run
 
 ** Arguments**
 
-`input = (mandatory)`
+`LDIRData = (mandatory)`
 
-An exported XLSX from the Particle Analysis process of clarity 
+Data frame of LDIR automated particle analysis data from clarity
  
-`library = (mandatory, if you use the above two routines they are generated for you)`
+`SpecLib = (mandatory, if you use the above two routines they are generated for you)`
 
-This is a dataframe containing two columns: **Spectra**, the spectral name from the library & and **Identification**, the grouping or 'family' which the spectra should be binned to. 
+This is a dataframe containing two columns: **Spectra**, the spectral name from the library & and **Identification**, the grouping or 'family' which the spectra should be binned to. If you use import_spec_lib and process_spec_lib this will be prepared for you. 
  
-`output = (optional) ` - MAY NOT BE NEEDED
+`HitRate = (optional) `
 
-`sizeclasses = (optional, default: c(0,10,50,100,200,500,900) )`
+The cut-off at which particles will automatically be rejected, defaults to 0.8.
 
-This argument specifies the particle size groupings you want to bin your data by. they should correlate to the data below, and must be given as an array.
+`SizeClasses = (optional)`
 
-`sizelabels = (optional, default: c("(0,10]", "(10,50]", "(50,100]", "(100,200]", "(200,500]", "(500,900]") )`
-
-This argument is coupled with `sizeclasses` and should mirror the binnings of your particle sizes, this is required for a pivot table - MAY NO TBE NEEDED IF NOT USING PIVOTTABLER
+This argument specifies the particle size groupings you want to bin your data by. Default is default: c(0,10,50,100,200,500,900)
