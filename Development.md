@@ -81,6 +81,10 @@ An example output is shown below and the fields have been mapped on the followin
 
 * The Particles sheet contained one row per analysed particle, with row headers in a more machine-readable format.
 
+**Screenshots of the data:**
+
+![info sheet](https://github.com/joey4247/oddtasks/blob/main/particleanalysis.png) ![particle sheet](https://github.com/joey4247/oddtasks/blob/main/particlesheet.png)
+
 ## Code routines
 The process is therefore split into the following routines:
 * **process_spec_lib** - converts raw spectral library data into a keyable list
