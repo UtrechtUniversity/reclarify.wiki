@@ -1,16 +1,16 @@
-### Prerequisites
+## Prerequisites
 To analyse data with this package, you will need:
 * XLSX export of a particle analysis from Clarity, store this unedited in **/ref**
 * CSV export of your particle library/ies from Clarity, store this unedited in **/raw**
 
-## Example code
+### Example code
 An example of how to use this script is included in the file example.R in the file root.
 
-## Installing this in RStudio
+### Installing this in RStudio
 
 To install reclarify in RStudio run the command: install_github("UtrechtUniversity/reclarify")
 
-### How-To
+## How-To
 
 1. Using **process_spec_lib(file)** where _file_ is the path to your CSV, and write this to a dataframe. Example:
 
