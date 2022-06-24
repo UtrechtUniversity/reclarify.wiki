@@ -3,14 +3,13 @@ To analyse data with this package, you will need:
 * XLSX export of a particle analysis from Clarity, store this unedited in **/ref**
 * CSV export of your particle library/ies from Clarity, store this unedited in **/raw**
 
-### Example code
-An example of how to use this script is included in the file example.R in the file root.
+
 
 ### Installing this in RStudio
 
-To install reclarify in RStudio run the command: install_github("UtrechtUniversity/reclarify")
+To install reclarify in RStudio run the command: devtools::install_github("UtrechtUniversity/reclarify")
 
-## How-To
+### How-To
 
 1. Using **process_spec_lib(file)** where _file_ is the path to your CSV, and write this to a dataframe. Example:
 
@@ -22,12 +21,15 @@ To install reclarify in RStudio run the command: install_github("UtrechtUniversi
 
 `df.SpecLib <- import_spec_lib("C:/ref/lib1.xlsx","Sheet1","C:/ref/lib2.xlsx","Sheet1")`
 
-4. You can now classify your spectral data using **classify_spectral_data(LDIRData, SpecLib, HitRate, SizeClass)**
+4. You can now classify your spectral data using **classify_spectral_data(LDIRData, SpecLib, HitRate, SizeClass)** which will return a grouped and classified dataset. You can then export this as a CSV, Excel workbook, or process it further.
 
 `df.ClassifiedParticles <- classify_spectral_data(df.LDIRData,df.SpecLib,0.9,c(0,4,8,16,31,62,125,250,500,1000)`
 
-5. From around line 12 onwards you will find the variables, following the comments enter your sample ID, weight, and percent analysed.
+### Example code
+An example of how to use this script is included in the file [example.R](https://github.com/UtrechtUniversity/reclarify/blob/main/example.R) in the file root. 
 
-6. Line 16 and 17 control the size classification for your output, if you wish to amend this ensure to follow the binning label format of (x,y] and note that they are coterminous groups
+1. The example code is driven by a user prompt and will automatically pick an input and output file based upon this data. If you wish to change this, or define it in your code, change the code block from line 28 accordingly.
 
-7. You may wish to export your data as a pivot table, the code will do this for you and export it to **/output** with the sample ID. This can take some time with little response, please be patient!
+2. This code uses the default size classifications as given in the [function documentation](https://github.com/UtrechtUniversity/reclarify/wiki/Functions#classify_spectral_data). If you want to change the size classifications, you should insert this after the HitRate value at line 41.
+
+3. The example code dumps the output into *output/[Sample_ID]/* with a filename of the sample ID, as both CSV of the raw dataframe and an XLSX with the computed statistics. You may find it helpful to use the [pivottabler](http://www.pivottabler.org.uk/) package in R to help group and process your data accordingly, however this is a very slow process.
