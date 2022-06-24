@@ -32,4 +32,4 @@ An example of how to use this script is included in the file [example.R](https:/
 
 2. This code uses the default size classifications as given in the [function documentation](https://github.com/UtrechtUniversity/reclarify/wiki/Functions#classify_spectral_data). If you want to change the size classifications, you should insert this after the HitRate value at line 41.
 
-3. The example code dumps the output into *output/[Sample_ID]/* with a filename of the sample ID, as both CSV of the raw dataframe and an XLSX with the computed statistics. You may find it helpful to use the [pivottabler](http://www.pivottabler.org.uk/) package in R to help group and process your data accordingly, however this is a very slow process.
+3. The example code dumps the output into *output/* with a filename of the sample ID as both CSV of the raw dataframe and an XLSX with the computed statistics. You may find it helpful to use the [pivottabler](http://www.pivottabler.org.uk/) package in R to help group and process your data accordingly, however this is a very slow process.
