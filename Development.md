@@ -1,7 +1,7 @@
 ## Introduction
 Microplastic research is a rapidly developing element at the intersection of geoscience and analytical chemistry. Analysis of microplastic, polymer, and material data is most recently being undertaken using the Agilent 8700 LDIR Chemical Imaging System ([Hildebrandt, et. al. (2021)](https://www.agilent.com/cs/library/applications/application-marine-microplastics-8700-ldir-5994-2421en-agilent.pdf); [Hildebrandt, et. al. (2020)](https://doi.org/10.2139/ssrn.3961974)). The spectral analysis of slides created many rows of data which was manually evaluated to sort into material class groups, size classes, and proportions of data. 
 
-This work has been historically done at the Helmholtz-Zentrum Hereon (Geesthacht, DE) through one-off/local excel spreadsheets and supplemented with manual data handling tasks. This introduced operator bias impacting the ability to compare datasets both within the technique (LDIR) but also across techniques (ex. Raman, FTIR).
+This work has been historically done at the Helmholtz-Zentrum Hereon (Geesthacht, DE) through one-off/local excel spreadsheets and supplemented with manual data handling tasks. This introduced operator bias impacting the ability to compare datasets both within the technique (LDIR) but also across techniques (ex. Raman, FTIR). However despite the work of the centre being published in mutltiple scientific journal articles, the decision making logic and processes for analysing the data have not been published. Therefore there is a direct need for an automated decision making process to be made public, despite the small-scale application ([Barnes, 2010](https://doi.org/10.1038/467753a))
 
 
 ## Project Goals
